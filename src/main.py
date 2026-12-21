@@ -63,7 +63,7 @@ while opcion != "5":
         resultado = dividir(num1, num2)
 
         if resultado is None:
-            print("Error: None, no sep uede dividr entre cero.")
+            print("Error: None, no sepuede dividr entre cero.")
         else:
             print("Resultado:", resultado)
 
