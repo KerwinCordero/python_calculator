@@ -5,11 +5,19 @@ def solicitar_numeros():
     while True:
         try:
             num1 = float(input("Ingrese primer numero: "))
-            num2 = float(input("Ingrese segundo numero: "))
+            break
 
-            return num1, num2
         except ValueError:
             print("Error: Debes un numero valido.")
+
+    while True:
+        try:
+            num2 = float(input("Ingrese segundo numero: "))
+            break
+        except ValueError:
+            print("Error: Debes un numero valido.")
+
+    return (num1, num2)
 
 
 """Creacion de una calculadora """
