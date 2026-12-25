@@ -1,19 +1,25 @@
 from operaciones import sumar, restar, multiplicar, dividir
+import math
 
 
 def solicitar_numeros():
     while True:
         try:
             num1 = float(input("Ingrese primer numero: "))
-            break
-
+            if math.isfinite(num1):
+                break
+            else:
+                print("Numero no valido")
         except ValueError:
-            print("Error: Debes un numero valido.")
+            print("Error: Debes ingresar un numero valido.")
 
     while True:
         try:
             num2 = float(input("Ingrese segundo numero: "))
-            break
+            if math.isfinite(num2):
+                break
+            else:
+                print("Numero no valido")
         except ValueError:
             print("Error: Debes un numero valido.")
 
