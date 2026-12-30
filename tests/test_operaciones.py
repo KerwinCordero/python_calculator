@@ -1,5 +1,5 @@
 """
-El AssertionError se utiliza para comprobar si hay algun error en las operaciones 
+El AssertionError se utiliza para comprobar si hay algun error en las operaciones
 para ello debemos estar colocados en la carpeta principal debemos posicionarnos utilizando
 cd por el terminal de VSc y luego de estar alli, ejecutamos el comando (python -m tests.test_operaciones)
 
@@ -63,6 +63,35 @@ class TestOperaciones(unittest.TestCase):
     def test_dividir_decimales(self):
         self.assertAlmostEqual(dividir(7, 2), 3.5, places=6)
 
-    #
+    # Comprueba que el resultado de una operacion no sea igual al valor que estamos comparando.
     def test_sumar_no_iguales(self):
         self.assertNotEqual(sumar(8, 2), 15)
+
+    # Compruea que una condicion sea verdadera.
+    def test_suma_es_positiva(self):
+        self.assertTrue(sumar(8, 2) > 0)
+
+    # Compruea que una condicion sea False.
+    def test_suma_no_es_negativa(self):
+        self.assertFalse(sumar(8, 2) < 0)
+
+    # Comprueba qu un valor sea mayor que otro.
+    def test_sumar_es_mayor(self):
+        self.assertGreater(sumar(8, 2), 5)
+
+    # Comprueba que el primer valor sea menor que el segundo.
+    def test_restar_es_menor(self):
+        self.assertLess(restar(5, 3), 5)
+
+    # Comprueba que el primer valor sea mayor o igual al segundo.
+    def test_suma_mayor_o_igual(self):
+        self.assertGreaterEqual(sumar(5, 5), 10)
+
+    # Comprueba que el primer valor sea menor o igual que el segundo.
+    def test_resta_es_menor_o_igual(self):
+        self.assertLessEqual(restar(5, 3), 2)
+
+    # Comprueba si una operacion produce una excepcion.
+    def test_error_divisor_por_cero(self):
+        with self.assertRaises(ZeroDivisionError):
+            10/0
